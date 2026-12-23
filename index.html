@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="ivory" data-layout="bento" data-fx="full">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Sambhav Singhal — B.S. Data Science & AI (BITS Pilani) and B.Tech CSE AI/ML portfolio. Interactive resume, Olympiad honors, 1897-rated chess lab, and extensible project showcase."
+    />
+    <title>Sambhav Singhal — Portfolio</title>
+
+    <!-- Curated Google Fonts with crisp local/system fallbacks -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="css/themes.css" />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <!-- Ambient Kinetic FX Layers -->
+    <canvas id="fxCanvas" aria-hidden="true"></canvas>
+    <div class="aurora-layer" aria-hidden="true">
+      <div class="aurora-orb aurora-orb--one"></div>
+      <div class="aurora-orb aurora-orb--two"></div>
+    </div>
+    <div class="grid-backdrop" aria-hidden="true"></div>
+    <div class="grain-overlay" aria-hidden="true"></div>
+
+    <!-- Custom Dual-Layer Magnetic Cursor -->
+    <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+    <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+
+    <!-- Scroll Progress Hairline -->
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+    <div class="page-shell">
+      <!-- Top Minimal Floating Header -->
+      <header class="site-header" id="siteHeader">
+        <div class="container nav-bar">
+          <a href="#top" class="brand" aria-label="Sambhav Singhal home">
+            <span class="brand-mark">SS</span>
+            <span>
+              <span class="brand-name">Sambhav Singhal</span>
+              <span class="brand-role">· DS &amp; AI</span>
+            </span>
+          </a>
+
+          <nav class="nav-links" id="navLinks" aria-label="Primary navigation">
+            <a href="#education" class="nav-link">Education</a>
+            <a href="#skills" class="nav-link">Skills</a>
+            <a href="#projects" class="nav-link">Projects</a>
+            <a href="#honors" class="nav-link">Honors &amp; Chess</a>
+            <a href="#contact" class="nav-link">Contact</a>
+          </nav>
+
+          <div class="nav-actions">
+            <button
+              type="button"
+              class="btn btn-sm btn-ghost magnetic"
+              id="openCmdBtn"
+              aria-label="Open command palette"
+            >
+              <span>Explore</span>
+              <span class="kbd-hint">⌘K</span>
+            </button>
+            <button
+              type="button"
+              class="btn btn-sm btn-primary magnetic"
+              id="openResumeBtn"
+            >
+              Resume View
+            </button>
+            <button
+              type="button"
+              class="mobile-menu-btn"
+              id="mobileMenuBtn"
+              aria-label="Toggle menu"
+              aria-expanded="false"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="4" y1="7" x2="20" y2="7" />
+                <line x1="4" y1="12" x2="20" y2="12" />
+                <line x1="4" y1="17" x2="20" y2="17" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main id="top">
+        <!-- HERO SECTION -->
+        <section class="hero">
+          <div class="container hero-grid">
+            <div class="reveal visible">
+              <div class="status-chip">
+                <span class="pulse-dot" aria-hidden="true"></span>
+                <span>BITS Pilani · S-Vyasa · Newton School · Class of 2030</span>
+              </div>
+
+              <h1 class="hero-title">
+                Sambhav<br />
+                <span class="hero-accent" id="heroScramble">Singhal.</span>
+              </h1>
+
+              <p class="hero-copy">
+                Data Science, AI &amp; Computer Science student driven by one core trait:
+                <strong>Curious.</strong> Combining a <strong>9.82 GPA</strong> at BITS Pilani,
+                top-25 global Olympiad math rankings, and <strong>1897-rated</strong> competitive chess discipline.
+              </p>
+
+              <div class="hero-actions">
+                <a href="#projects" class="btn btn-primary magnetic">
+                  <span>Project Space</span>
+                  <span aria-hidden="true">→</span>
+                </a>
+                <button
+                  type="button"
+                  class="btn magnetic"
+                  id="heroAddProjectBtn"
+                >
+                  <span>+ Upload Project</span>
+                </button>
+                <a
+                  href="https://github.com/smbhvsinghal"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-ghost magnetic"
+                >
+                  GitHub ↗
+                </a>
+                <a
+                  href="https://www.linkedin.com/in/smbhvsinghal"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-ghost magnetic"
+                >
+                  LinkedIn ↗
+                </a>
+              </div>
+            </div>
+
+            <!-- Interactive "Curious." Lens & Live Stats Card -->
+            <aside class="fx-card curious-panel reveal visible" aria-label="Interactive profile overview">
+              <div class="curious-top">
+                <div>
+                  <span class="section-kicker" style="margin-bottom: 0.25rem;">INTRODUCTION</span>
+                  <div class="curious-word" id="curiousWord">Curious.</div>
+                </div>
+                <span class="status-badge">Interactive Lens</span>
+              </div>
+
+              <div class="curious-tabs" id="curiousTabs" role="tablist" aria-label="Curiosity lenses">
+                <!-- Populated by app.js -->
+              </div>
+
+              <div class="curious-detail" id="curiousDetail">
+                <span class="curious-kicker" id="curiousKicker">01 // FOCUS</span>
+                <p class="curious-statement" id="curiousStatement"></p>
+              </div>
+
+              <div class="hero-metrics">
+                <div class="metric-box">
+                  <span class="metric-value" id="gpaCounter" data-target="9.82" data-decimals="2">9.82</span>
+                  <span class="metric-label">BITS Pilani GPA</span>
+                </div>
+                <div class="metric-box">
+                  <span class="metric-value">#<span id="imoCounter" data-target="21" data-decimals="0">21</span></span>
+                  <span class="metric-label">IMO Global Rank</span>
+                </div>
+                <div class="metric-box">
+                  <span class="metric-value" id="chessCounter" data-target="1897" data-decimals="0">1897</span>
+                  <span class="metric-label">Peak Chess Elo</span>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <!-- EDUCATION SECTION -->
+        <section class="section" id="education">
+          <div class="container">
+            <div class="section-header reveal">
+              <div>
+                <span class="section-kicker">01 // ACADEMIC PATH</span>
+                <h2 class="section-title">Education &amp; Foundations</h2>
+              </div>
+              <p class="section-subtitle">
+                Three parallel academic tracks uniting statistical AI rigor, computer science fundamentals, and applied engineering. Click any card to inspect details.
+              </p>
+            </div>
+
+            <div class="bento-edu-grid" id="educationGrid">
+              <!-- Populated by app.js -->
+            </div>
+          </div>
+        </section>
+
+        <!-- SKILLS SECTION -->
+        <section class="section" id="skills">
+          <div class="container">
+            <div class="section-header reveal">
+              <div>
+                <span class="section-kicker">02 // CAPABILITIES</span>
+                <h2 class="section-title">Technical &amp; Interpersonal Stack</h2>
+              </div>
+              <p class="section-subtitle">
+                Filter across programming languages, web technologies, AI &amp; data analytics, developer tools, and communication.
+              </p>
+            </div>
+
+            <div class="skills-toolbar reveal">
+              <div class="filter-pills" id="skillFilters" role="tablist" aria-label="Filter skills by category">
+                <!-- Populated by app.js -->
+              </div>
+              <div class="search-box">
+                <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="11" cy="11" r="8" />
+                  <path d="m21 21-4.3-4.3" />
+                </svg>
+                <input
+                  type="search"
+                  class="search-input"
+                  id="skillSearch"
+                  placeholder="Search skill (e.g. Python)..."
+                  aria-label="Search skills"
+                />
+              </div>
+            </div>
+
+            <div class="skills-grid" id="skillsGrid">
+              <!-- Populated by app.js -->
+            </div>
+
+            <div class="fx-card skill-inspector reveal" id="skillInspector">
+              <div>
+                <span class="section-kicker" id="skillInspectorDomain" style="margin-bottom: 0.2rem;">SKILL INSPECTOR</span>
+                <div id="skillInspectorText" style="font-size: 0.92rem; color: var(--text-secondary);">
+                  Click any skill chip above to inspect how it connects across Sambhav's coursework and builds.
+                </div>
+              </div>
+              <span class="status-badge" id="skillCountBadge">19 Skills</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- PROJECTS SPACE (EXTENSIBLE UPLOAD STUDIO) -->
+        <section class="section" id="projects">
+          <div class="container">
+            <div class="section-header reveal">
+              <div>
+                <span class="section-kicker">03 // BUILD ARCHIVE</span>
+                <h2 class="section-title">Projects &amp; Upload Space</h2>
+              </div>
+              <p class="section-subtitle">
+                Clean architectural space built for future uploads. Add projects live with cover screenshots, links, and tags—or export JSON into your repository anytime.
+              </p>
+            </div>
+
+            <div class="projects-actions-bar reveal">
+              <div class="filter-pills" id="projectFilters" role="tablist" aria-label="Filter projects by category">
+                <!-- Populated by app.js -->
+              </div>
+
+              <div class="projects-utility-btns">
+                <button type="button" class="btn btn-sm btn-primary magnetic" id="openAddProjectBtn">
+                  + Add / Upload Project
+                </button>
+                <button type="button" class="btn btn-sm magnetic" id="importProjectsBtn">
+                  Import JSON
+                </button>
+                <button type="button" class="btn btn-sm magnetic" id="exportProjectsBtn">
+                  Export JSON
+                </button>
+                <input type="file" id="importProjectsInput" accept="application/json,.json" hidden />
+              </div>
+            </div>
+
+            <div class="projects-grid" id="projectsGrid">
+              <!-- Populated by app.js -->
+            </div>
+          </div>
+        </section>
+
+        <!-- HONORS & EXTRACURRICULAR ARENA -->
+        <section class="section" id="honors">
+          <div class="container">
+            <div class="section-header reveal">
+              <div>
+                <span class="section-kicker">04 // DISTINCTIONS &amp; ARENA</span>
+                <h2 class="section-title">Olympiads, Chess &amp; Court</h2>
+              </div>
+              <div class="filter-pills" id="olympiadFilters" role="tablist" aria-label="Filter olympiads by year">
+                <button type="button" class="filter-pill active" data-year="all">All Years</button>
+                <button type="button" class="filter-pill" data-year="2017">2017</button>
+                <button type="button" class="filter-pill" data-year="2019">2019</button>
+              </div>
+            </div>
+
+            <div class="arena-grid">
+              <div class="olympiad-stack" id="honorsList">
+                <!-- Populated by app.js -->
+              </div>
+
+              <div class="extra-stack">
+                <!-- Competitive Chess Card -->
+                <article class="fx-card chess-card reveal">
+                  <div class="chess-header">
+                    <div>
+                      <span class="section-kicker" style="margin-bottom: 0.25rem;">COMPETITIVE CHESS</span>
+                      <h3 style="margin: 0; font-size: 1.12rem;">State-Level Qualified · U-13</h3>
+                      <p style="margin: 0.25rem 0 0; font-size: 0.85rem; color: var(--text-secondary);">
+                        Under-13 Category · Tactical calculation &amp; clock composure
+                      </p>
+                    </div>
+                    <div style="text-align: right;">
+                      <span class="rating-big">1897</span>
+                      <span class="contact-label">All-Time Peak</span>
+                    </div>
+                  </div>
+
+                  <div class="sparkline-box">
+                    <div style="display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:0.72rem; color:var(--text-muted); margin-bottom:0.45rem;">
+                      <span>RATING PROGRESSION CURVE</span>
+                      <span>PEAK 1897</span>
+                    </div>
+                    <svg id="chessSparkline" viewBox="0 0 320 74" width="100%" height="74" aria-label="Chess rating progression sparkline"></svg>
+                  </div>
+
+                  <div style="display:flex; align-items:center; justify-content:space-between; gap:0.75rem; flex-wrap:wrap;">
+                    <span style="font-size:0.82rem; color:var(--text-secondary);">
+                      Test a 2-move tactical checkmate puzzle
+                    </span>
+                    <button type="button" class="btn btn-sm btn-primary magnetic" id="openChessPuzzleBtn">
+                      Launch Mini Puzzle ♞
+                    </button>
+                  </div>
+                </article>
+
+                <!-- Basketball Card -->
+                <article class="fx-card sports-card reveal" id="sportsCard">
+                  <div style="display:flex; align-items:center; justify-content:space-between; gap:1rem;">
+                    <div>
+                      <span class="section-kicker" style="margin-bottom: 0.25rem;">SPORTS</span>
+                      <h3 style="margin: 0; font-size: 1.12rem;">Basketball</h3>
+                      <p style="margin: 0.35rem 0 0; font-size: 0.86rem; color: var(--text-secondary);">
+                        Court vision, rapid spatial reads, high-tempo teamwork, and physical adaptability beyond the screen.
+                      </p>
+                    </div>
+                    <div class="honor-badge" aria-hidden="true">
+                      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                        <circle cx="12" cy="12" r="9" />
+                        <path d="M12 3v18M3 12h18M5.6 5.6c3.2 3.5 3.2 9.3 0 12.8M18.4 5.6c-3.2 3.5-3.2 9.3 0 12.8" />
+                      </svg>
+                    </div>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- CONTACT SECTION -->
+        <section class="section" id="contact">
+          <div class="container">
+            <div class="fx-card contact-card reveal">
+              <div>
+                <span class="section-kicker">05 // CONNECT</span>
+                <h2 class="section-title" style="margin-bottom: 0.85rem;">
+                  Let's build something curious.
+                </h2>
+                <p style="margin: 0 0 1.4rem; color: var(--text-secondary); max-width: 44ch;">
+                  Open to research conversations, AI/ML experiments, data visualization collaborations, and student engineering teams.
+                </p>
+                <div style="display:flex; flex-wrap:wrap; gap:0.75rem;">
+                  <a href="mailto:smbhvsinghal@gmail.com" class="btn btn-primary magnetic">
+                    Send Email →
+                  </a>
+                  <button type="button" class="btn magnetic" id="copyEmailHeroBtn">
+                    Copy Email
+                  </button>
+                </div>
+              </div>
+
+              <div class="contact-links">
+                <button type="button" class="contact-row" id="copyEmailBtn" style="text-align:left; cursor:pointer;">
+                  <span>
+                    <span class="contact-label">EMAIL (CLICK TO COPY)</span>
+                    <span class="contact-val">smbhvsinghal@gmail.com</span>
+                  </span>
+                  <span class="status-badge">Copy</span>
+                </button>
+
+                <button type="button" class="contact-row" id="copyPhoneBtn" style="text-align:left; cursor:pointer;">
+                  <span>
+                    <span class="contact-label">PHONE (CLICK TO COPY)</span>
+                    <span class="contact-val">+91 7351266255</span>
+                  </span>
+                  <span class="status-badge">Copy</span>
+                </button>
+
+                <a
+                  href="https://github.com/smbhvsinghal"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="contact-row"
+                  id="githubLink"
+                >
+                  <span>
+                    <span class="contact-label">GITHUB</span>
+                    <span class="contact-val">github.com/smbhvsinghal</span>
+                  </span>
+                  <span class="status-badge">Open ↗</span>
+                </a>
+
+                <a
+                  href="https://www.linkedin.com/in/smbhvsinghal"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="contact-row"
+                  id="linkedinLink"
+                >
+                  <span>
+                    <span class="contact-label">LINKEDIN</span>
+                    <span class="contact-val">linkedin.com/in/smbhvsinghal</span>
+                  </span>
+                  <span class="status-badge">Open ↗</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- FOOTER -->
+      <footer class="site-footer">
+        <div class="container footer-inner">
+          <span>© <span id="yearNow">2026</span> Sambhav Singhal · Ivory Swiss Edition</span>
+          <span>Press <span class="kbd-hint">⌘K</span> for quick navigation · <a href="https://github.com/smbhvsinghal" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">github.com/smbhvsinghal</a></span>
+        </div>
+      </footer>
+    </div>
+
+    <!-- MODAL: ADD / UPLOAD PROJECT -->
+    <div class="modal-backdrop" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="projectModalTitle">
+      <div class="modal-panel">
+        <div class="modal-head">
+          <h3 class="modal-title" id="projectModalTitle">Add / Upload Project</h3>
+          <button type="button" class="btn btn-sm" id="closeProjectModal" aria-label="Close modal">✕</button>
+        </div>
+
+        <form class="form-grid" id="projectForm">
+          <input type="hidden" id="projectIdInput" />
+
+          <div class="field">
+            <label for="projectTitleInput">PROJECT TITLE *</label>
+            <input id="projectTitleInput" type="text" required placeholder="e.g. Neural Prompt Evaluator" />
+          </div>
+
+          <div class="form-row-2">
+            <div class="field">
+              <label for="projectCategoryInput">CATEGORY</label>
+              <select id="projectCategoryInput">
+                <option value="AI / ML">AI / ML</option>
+                <option value="Data & Viz">Data &amp; Viz</option>
+                <option value="Web / Systems">Web / Systems</option>
+                <option value="Research">Research</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="projectStatusInput">STATUS</label>
+              <select id="projectStatusInput">
+                <option value="Live">Live</option>
+                <option value="In Progress">In Progress</option>
+                <option value="Open Source">Open Source</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="field">
+              <label for="projectYearInput">YEAR</label>
+              <input id="projectYearInput" type="text" value="2026" />
+            </div>
+            <div class="field">
+              <label for="projectTagsInput">TECH STACK (COMMA SEPARATED)</label>
+              <input id="projectTagsInput" type="text" placeholder="Python, Generative AI, HTML5" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="projectSummaryInput">SUMMARY *</label>
+            <textarea id="projectSummaryInput" rows="3" required placeholder="What does this project do, and what problem did you explore?"></textarea>
+          </div>
+
+          <div class="field">
+            <label>COVER SCREENSHOT / THUMBNAIL (OPTIONAL UPLOAD)</label>
+            <div class="dropzone" id="projectDropzone" tabindex="0">
+              <div style="font-size:0.86rem; color:var(--text-secondary);">
+                Drag &amp; drop an image here, or <strong>click to browse</strong>
+              </div>
+              <div style="font-size:0.74rem; color:var(--text-muted); margin-top:0.25rem;">
+                PNG, JPG, WebP · Saved locally in your browser &amp; exportable to JSON
+              </div>
+              <img id="projectImagePreview" class="upload-preview" alt="Project preview" hidden />
+              <input type="file" id="projectFileInput" accept="image/*" hidden />
+            </div>
+            <button type="button" class="btn btn-sm" id="clearImageBtn" style="margin-top:0.5rem;" hidden>
+              Remove Uploaded Image
+            </button>
+          </div>
+
+          <div class="form-row-2">
+            <div class="field">
+              <label for="projectRepoInput">GITHUB / CODE URL</label>
+              <input id="projectRepoInput" type="url" placeholder="https://github.com/..." />
+            </div>
+            <div class="field">
+              <label for="projectLiveInput">LIVE DEMO URL</label>
+              <input id="projectLiveInput" type="url" placeholder="https://..." />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="projectNotesInput">ARCHITECTURE / NOTES (OPTIONAL)</label>
+            <textarea id="projectNotesInput" rows="2" placeholder="Key metrics, dataset insights, or implementation notes..."></textarea>
+          </div>
+
+          <div style="display:flex; justify-content:flex-end; gap:0.65rem; margin-top:0.4rem;">
+            <button type="button" class="btn" id="cancelProjectBtn">Cancel</button>
+            <button type="submit" class="btn btn-primary">Save Project to Portfolio</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- MODAL: VIEW PROJECT DETAILS -->
+    <div class="modal-backdrop" id="projectViewModal" role="dialog" aria-modal="true" aria-labelledby="viewProjectTitle">
+      <div class="modal-panel">
+        <div class="modal-head">
+          <h3 class="modal-title" id="viewProjectTitle">Project Preview</h3>
+          <button type="button" class="btn btn-sm" id="closeProjectViewModal" aria-label="Close project view">✕</button>
+        </div>
+        <div id="viewProjectBody"></div>
+      </div>
+    </div>
+
+    <!-- MODAL: EDUCATION DETAIL -->
+    <div class="modal-backdrop" id="eduModal" role="dialog" aria-modal="true" aria-labelledby="eduModalTitle">
+      <div class="modal-panel">
+        <div class="modal-head">
+          <h3 class="modal-title" id="eduModalTitle">Academic Track</h3>
+          <button type="button" class="btn btn-sm" id="closeEduModal" aria-label="Close education modal">✕</button>
+        </div>
+        <div id="eduModalBody"></div>
+      </div>
+    </div>
+
+    <!-- MODAL: INTERACTIVE CHESS TACTICAL PUZZLE -->
+    <div class="modal-backdrop" id="chessModal" role="dialog" aria-modal="true" aria-labelledby="chessModalTitle">
+      <div class="modal-panel" style="max-width: 460px;">
+        <div class="modal-head">
+          <h3 class="modal-title" id="chessModalTitle">Chess Lab · Mate in 2</h3>
+          <button type="button" class="btn btn-sm" id="closeChessModal" aria-label="Close chess puzzle">✕</button>
+        </div>
+        <p style="margin:0 0 1rem; font-size:0.86rem; color:var(--text-secondary);">
+          White to move and force checkmate in 2 moves. Click a White piece, then click its destination square.
+        </p>
+        <div class="chess-board" id="chessBoard" aria-label="Interactive tactical chess board"></div>
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:0.75rem; margin-top:1rem;">
+          <span id="chessPuzzleStatus" style="font-size:0.84rem; color:var(--accent);">Find White's 1st forcing move!</span>
+          <button type="button" class="btn btn-sm" id="resetChessPuzzleBtn">Reset</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL: COMMAND PALETTE (⌘K) -->
+    <div class="modal-backdrop" id="cmdModal" role="dialog" aria-modal="true" aria-labelledby="cmdModalTitle">
+      <div class="modal-panel" style="max-width: 520px;">
+        <div class="modal-head">
+          <h3 class="modal-title" id="cmdModalTitle">Quick Command Palette</h3>
+          <button type="button" class="btn btn-sm" id="closeCmdModal" aria-label="Close command palette">✕</button>
+        </div>
+        <div class="field">
+          <input id="cmdInput" type="text" placeholder="Type a section or action (e.g. github, project, chess)..." />
+        </div>
+        <div class="cmd-list" id="cmdList"></div>
+      </div>
+    </div>
+
+    <!-- MODAL: CLEAN PRINTABLE RESUME -->
+    <div class="modal-backdrop" id="resumeModal" role="dialog" aria-modal="true" aria-labelledby="resumeModalTitle">
+      <div class="modal-panel" style="max-width: 720px;">
+        <div class="modal-head">
+          <h3 class="modal-title" id="resumeModalTitle">Sambhav Singhal — Structured Resume</h3>
+          <div style="display:flex; gap:0.5rem;">
+            <button type="button" class="btn btn-sm btn-primary" id="printResumeBtn">Print / Save PDF</button>
+            <button type="button" class="btn btn-sm" id="closeResumeModal" aria-label="Close resume">✕</button>
+          </div>
+        </div>
+        <div id="resumeBody"></div>
+      </div>
+    </div>
+
+    <!-- TOAST -->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="js/data.js"></script>
+    <script src="js/canvas-fx.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>
