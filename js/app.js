@@ -660,6 +660,26 @@
       showToast(`Saved "${entry.title}" to your portfolio!`);
     });
 
+    document.getElementById("exportDataJsBtn")?.addEventListener("click", () => {
+      const updated = structuredClone(DATA);
+      updated.defaultProjects = state.projects;
+      const serialized = JSON.stringify(updated, null, 2).replace(/<\//g, "<\\/");
+      const fileContent =
+        "/**\n" +
+        " * SAMBHAV SINGHAL — PORTFOLIO DATA & PROJECT REGISTRY\n" +
+        " * Updated via portfolio Save data.js export.\n" +
+        " */\n\n" +
+        `window.PORTFOLIO_DATA = ${serialized};\n`;
+      const blob = new Blob([fileContent], { type: "application/javascript" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "data.js";
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("Saved data.js — commit to js/data.js on GitHub to sync everywhere!");
+    });
+
     document.getElementById("exportProjectsBtn").addEventListener("click", () => {
       const blob = new Blob([JSON.stringify(state.projects, null, 2)], {
         type: "application/json",

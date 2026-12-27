@@ -1,30 +1,18 @@
-# Sambhav Singhal — Portfolio (Ivory Swiss Edition)
+# Sambhav Singhal — Portfolio
 
-Clean, minimal Ivory Swiss portfolio featuring Bento layout, interactive `<canvas>` particle constellation, magnetic cursor physics, 3D perspective card tilt, mouse-tracking spotlights, Chess tactical mini-puzzle, and an extensible Projects upload space.
+**Launch Website:** **[https://smbhvsinghal.github.io/](https://smbhvsinghal.github.io/)**
 
-- **GitHub:** [github.com/smbhvsinghal](https://github.com/smbhvsinghal)
-- **LinkedIn:** [linkedin.com/in/smbhvsinghal](https://www.linkedin.com/in/smbhvsinghal)
+Personal portfolio website built for **Sambhav Singhal** — showcasing education, technical & interpersonal skills, Olympiad honors, competitive chess highlights, interactive effects, and an extensible projects showcase.
 
-## Preview Locally
+---
 
-Open `index.html` directly or run:
+### What This Repository Stores
 
-```bash
-python3 -m http.server 8080
-```
+- **Live Portfolio (`index.html`, `css/`, `js/`):** Clean Ivory Swiss Bento design with interactive particle effects, magnetic cursor physics, 3D card tilt, command palette (`⌘K`), and printable resume view.
+- **All Portfolio & Project Data ([`js/data.js`](js/data.js)):** Stores every resume section, uploaded project, cover image, and link. Any project added via **`+ Add / Upload Project`** saves immediately in your browser and can be exported via **`Save data.js`** to update this repository so changes stay stored everywhere across any browser.
 
-## Deploy Publicly
+### Links
 
-### Option 1: Vercel (Drag & Drop or GitHub Import)
-1. Push this folder to a GitHub repository under `https://github.com/smbhvsinghal` (or drag the folder directly on [vercel.com/new](https://vercel.com/new)).
-2. Framework Preset: **Other** (static HTML/CSS/JS — zero build command needed).
-3. Output Directory: `.` -> Click **Deploy** to get a live public `*.vercel.app` URL.
-
-### Option 2: GitHub Pages (Free at `smbhvsinghal.github.io`)
-1. Push these files to a repository named `smbhvsinghal.github.io` (or any repo with Pages enabled from `main` / `/root`).
-2. Your portfolio goes live automatically at `https://smbhvsinghal.github.io/`.
-
-## Adding & Uploading Projects Later
-
-- **In Browser:** Click **`+ Add / Upload Project`** to attach a cover screenshot, stack tags, and GitHub/live demo links, then click **Export JSON** to back them up.
-- **In Code:** Add project entries directly to `defaultProjects` in `js/data.js`.
+- **Live Portfolio:** [https://smbhvsinghal.github.io/](https://smbhvsinghal.github.io/)
+- **GitHub:** [https://github.com/smbhvsinghal](https://github.com/smbhvsinghal)
+- **LinkedIn:** [https://www.linkedin.com/in/smbhvsinghal](https://www.linkedin.com/in/smbhvsinghal)
